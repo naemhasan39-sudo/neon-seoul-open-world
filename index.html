@@ -1,1 +1,87 @@
 
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Seoul</title>
+<style>
+body {
+  margin: 0;
+  background: #080b18;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+h1 {color: #00f5ff;}
+.game {
+  margin: 15px;
+  padding: 25px;
+  border: 2px solid #00eaff;
+  border-radius: 15px;
+  background: #111a32;
+}
+button {
+  padding: 15px 22px;
+  margin: 8px;
+  background: #00d9ff;
+  border: 0;
+  border-radius: 10px;
+  font-weight: bold;
+}
+#city {
+  height: 260px;
+  background: linear-gradient(#171c39,#283c51);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+.car {
+  position: absolute;
+  bottom: 25px;
+  left: 45%;
+  font-size: 55px;
+}
+#road {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 75px;
+  background: #333;
+}
+#status {color: #00f5ff;}
+</style>
+</head>
+<body>
+<h1>NEON SEOUL</h1>
+<p>ULTIMATE OPEN WORLD</p>
+<div class="game">
+  <h2>Welcome to Seoul 🇰🇷</h2>
+  <div id="city">
+    <div id="road"></div>
+    <div class="car" id="vehicle">🏎️</div>
+  </div>
+  <h3 id="status">Ready to drive!</h3>
+  <button onclick="drive()">DRIVE 🚗</button>
+  <button onclick="bike()">BIKE 🏍️</button>
+  <button onclick="stop()">STOP</button>
+</div>
+<script>
+let speed = 0;
+function drive(){
+  document.getElementById("vehicle").innerText="🏎️";
+  speed += 10;
+  document.getElementById("status").innerText="Car speed: "+speed+" km/h";
+}
+function bike(){
+  document.getElementById("vehicle").innerText="🏍️";
+  speed += 10;
+  document.getElementById("status").innerText="Bike speed: "+speed+" km/h";
+}
+function stop(){
+  speed=0;
+  document.getElementById("status").innerText="Vehicle stopped!";
+}
+</script>
+</body>
+</html>
